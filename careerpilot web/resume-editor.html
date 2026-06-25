@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Builder | Career Pilot</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/resume.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf for client-side PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body style="overflow: hidden;"> <!-- Prevent body scroll to keep split-screen static -->
+    
+    <!-- Navigation (compact for editor) -->
+    <nav class="navbar scrolled" id="navbar" style="border-bottom: 1px solid var(--border-glass);">
+        <div class="container flex-between" style="max-width: 100%;">
+            <a href="resume-templates.html" class="nav-logo" style="font-size: 1.2rem;">
+                <i class="fa-solid fa-arrow-left"></i> Gallery
+            </a>
+            
+            <!-- Editor Toolbar inside Nav -->
+            <div class="editor-toolbar" style="border: none; padding: 0; background: transparent;">
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <label style="color: var(--text-secondary); font-size: 0.9rem;">Template:</label>
+                    <select id="template-selector" class="input-control" style="width: 200px; padding: 0.4rem;">
+                        <option value="template-swe">Software Engineer</option>
+                        <option value="template-frontend">Frontend Developer</option>
+                        <option value="template-fullstack">Full Stack Developer</option>
+                        <option value="template-data">Data Analyst</option>
+                        <option value="template-mechanical">Mechanical Engineer</option>
+                        <option value="template-fresher">Fresher Canvas</option>
+                        <option value="template-experienced">Executive Professional</option>
+                        <option value="template-modern">Modern ATS</option>
+                        <option value="template-corporate">Standard Corporate</option>
+                        <option value="template-minimal">Minimal Clean</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <button id="btn-reset" class="btn btn-outline btn-sm">Clear Data</button>
+                <button id="btn-download" class="btn btn-primary btn-sm"><i class="fa-solid fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Split Layout -->
+    <div class="editor-layout">
+        
+        <!-- Left Sidebar Form -->
+        <aside class="editor-sidebar" id="editor-form">
+            <div class="sidebar-header">
+                <h2 style="font-size: 1.2rem; margin-bottom: 0.25rem;">Resume Details</h2>
+                <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">Changes save automatically.</p>
+            </div>
+
+            <div class="sidebar-scroll-container">
+                <!-- Personal Info -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('personal')">
+                        Personal Info <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="form-body active" id="form-personal">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="r-name" class="input-control" placeholder="John Doe" oninput="updateResume()">
+                        </div>
+                        <div class="input-group">
+                            <label>Job Title</label>
+                            <input type="text" id="r-title" class="input-control" placeholder="Software Engineer" oninput="updateResume()">
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="r-email" class="input-control" placeholder="john@example.com" oninput="updateResume()">
+                        </div>
+                        <div class="input-group">
+                            <label>Phone</label>
+                            <input type="text" id="r-phone" class="input-control" placeholder="+1 234 567 890" oninput="updateResume()">
+                        </div>
+                        <div class="input-group">
+                            <label>Location</label>
+                            <input type="text" id="r-location" class="input-control" placeholder="New York, NY" oninput="updateResume()">
+                        </div>
+                        <div class="input-group">
+                            <label>LinkedIn / Portfolio URL</label>
+                            <input type="text" id="r-links" class="input-control" placeholder="linkedin.com/in/johndoe" oninput="updateResume()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Summary -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('summary')">
+                        Summary <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-summary">
+                        <div class="input-group">
+                            <label>Professional Summary</label>
+                            <textarea id="r-summary" class="input-control" placeholder="A brief summary of your professional background and goals..." oninput="updateResume()"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('experience')">
+                        Work Experience <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-experience">
+                        <div id="experience-list"></div>
+                        <button class="add-item-btn" onclick="addExperience()">+ Add Another Experience</button>
+                    </div>
+                </div>
+
+                <!-- Education -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('education')">
+                        Education <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-education">
+                        <div id="education-list"></div>
+                        <button class="add-item-btn" onclick="addEducation()">+ Add Another Education</button>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('projects')">
+                        Projects <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-projects">
+                        <div id="project-list"></div>
+                        <button class="add-item-btn" onclick="addProject()">+ Add Another Project</button>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('skills')">
+                        Skills <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-skills">
+                        <div id="skills-list"></div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('certifications')">
+                        Certifications <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-certifications">
+                        <div id="certifications-list"></div>
+                        <button class="add-item-btn" onclick="addCertification()">+ Add Another Certification</button>
+                    </div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="form-section">
+                    <div class="form-header" onclick="toggleForm('achievements')">
+                        Achievements <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                    <div class="form-body" id="form-achievements">
+                        <div id="achievements-list"></div>
+                        <button class="add-item-btn" onclick="addAchievement()">+ Add Another Achievement</button>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Right Preview Canvas -->
+        <main class="editor-preview">
+            <div class="a4-canvas" id="resume-preview">
+                <!-- Rendered by resume.js -->
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Script logic -->
+    <script src="./js/resume.js"></script>
+    <script>
+        function toggleForm(id) {
+            const targetBody = document.getElementById('form-' + id);
+            const targetIcon = targetBody.previousElementSibling.querySelector('i');
+            const isAlreadyActive = targetBody.classList.contains('active');
+            
+            // Collapse all form bodies and reset icons
+            document.querySelectorAll('.form-body').forEach(body => {
+                body.classList.remove('active');
+                const icon = body.previousElementSibling.querySelector('i');
+                if (icon) {
+                    icon.className = 'fa-solid fa-chevron-right';
+                }
+            });
+            
+            // If the clicked section was not active, expand it
+            if (!isAlreadyActive) {
+                targetBody.classList.add('active');
+                targetIcon.className = 'fa-solid fa-chevron-down';
+                
+                // Smoothly scroll the expanded section into view within the sidebar
+                setTimeout(() => {
+                    targetBody.closest('.form-section').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 150);
+            }
+        }
+    </script>
+</body>
+</html>

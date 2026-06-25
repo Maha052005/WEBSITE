@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Templates | Career Pilot</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific Styles for the Template Gallery */
+        .filters-panel {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-select {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .template-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition-normal);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.15);
+        }
+
+        /* Abstract CSS Wireframe to represent resume thumbnail */
+        .template-preview {
+            height: 200px;
+            background: #ffffff;
+            position: relative;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        /* Various template mock styles */
+        .wire-header { background: #e2e8f0; height: 30px; width: 60%; margin-bottom: 15px; border-radius: 4px; }
+        .wire-header.center { margin: 0 auto 15px auto; }
+        .wire-line { background: #cbd5e1; height: 8px; width: 100%; margin-bottom: 8px; border-radius: 4px; }
+        .wire-line.short { width: 40%; }
+        .wire-line.medium { width: 70%; }
+        .wire-sidebar { position: absolute; top: 0; left: 0; bottom: 0; width: 30%; background: #334155; padding: 1.5rem 0.5rem; }
+        .wire-sidebar .wire-line { background: #64748b; }
+        
+        .template-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .template-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .t-tag {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+        }
+
+        .btn-use-template {
+            width: 100%;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container flex-between">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-plane-up text-gradient"></i> Career Pilot
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#features" class="nav-link">Features</a></li>
+                <li><a href="interview-lobby.html?tab=mocks" class="nav-link">Mock Interviews</a></li>
+                <li><a href="resume-templates.html" class="nav-link active">Resume Builder</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="interview-lobby.html?tab=overview" class="btn btn-outline">Go to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="text-gradient-secondary">ATS Resume Templates</h1>
+            <p style="color: var(--text-secondary);">Select a professionally designed template optimized for Applicant Tracking Systems.</p>
+        </div>
+    </header>
+
+    <main class="container" style="padding-bottom: var(--spacing-xl);">
+        <!-- Filters -->
+        <div class="filters-panel glass-card" style="padding: 1rem 1.5rem; background: var(--bg-secondary); border: 1px solid var(--border-color);">
+            <div class="filter-group">
+                <i class="fa-solid fa-filter text-muted"></i>
+                <span style="font-weight: 600; color: var(--text-primary);">Filters:</span>
+            </div>
+            
+            <select class="filter-select" id="filter-role">
+                <option value="all">All Roles</option>
+                <option value="swe">Software Engineer</option>
+                <option value="frontend">Frontend Developer</option>
+                <option value="fullstack">Full Stack Developer</option>
+                <option value="data">Data Analyst</option>
+                <option value="mechanical">Mechanical Engineer</option>
+            </select>
+
+            <select class="filter-select" id="filter-exp">
+                <option value="all">All Experience Levels</option>
+                <option value="fresher">Fresher / Intern</option>
+                <option value="experienced">Experienced Professional</option>
+            </select>
+
+            <select class="filter-select" id="filter-style">
+                <option value="all">All Styles</option>
+                <option value="modern">Modern</option>
+                <option value="minimal">Minimal & Clean</option>
+                <option value="corporate">Corporate</option>
+            </select>
+        </div>
+
+        <!-- Templates Grid -->
+        <div class="templates-grid" id="templates-container">
+            
+            <!-- 1. Software Engineer Resume -->
+            <div class="template-card" data-role="swe" data-exp="experienced" data-style="modern">
+                <div class="template-preview">
+                    <div class="wire-header"></div>
+                    <div class="wire-line short"></div>
+                    <br>
+                    <div class="wire-line"></div>
+                    <div class="wire-line medium"></div>
+                    <br>
+                    <div class="wire-line"></div>
+                    <div class="wire-line"></div>
+                    <div class="wire-line medium"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Software Engineer</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">SWE</span>
+                            <span class="t-tag">Modern</span>
+                            <span class="t-tag">Experienced</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Optimized for tech companies focusing on project impact and scalable architecture.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-swe')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 2. Frontend Developer Resume -->
+            <div class="template-card" data-role="frontend" data-exp="fresher" data-style="modern">
+                <div class="template-preview" style="background: #f8fafc;">
+                    <div class="wire-sidebar">
+                        <div class="wire-line short" style="background: #94a3b8; height: 40px; width:40px; border-radius:50%; margin: 0 auto 10px auto;"></div>
+                        <div class="wire-line"></div>
+                        <div class="wire-line short"></div>
+                    </div>
+                    <div style="margin-left: 35%;">
+                        <div class="wire-header"></div>
+                        <div class="wire-line"></div>
+                        <div class="wire-line"></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Frontend Developer</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Frontend</span>
+                            <span class="t-tag">Creative</span>
+                            <span class="t-tag">Fresher</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">A two-column layout highlighting UI/UX skills and portfolio links.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-frontend')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 3. Full Stack Developer Resume -->
+            <div class="template-card" data-role="fullstack" data-exp="experienced" data-style="professional">
+                <div class="template-preview">
+                    <div class="wire-header center"></div>
+                    <div class="wire-line short" style="margin: 0 auto 15px auto;"></div>
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;"><div class="wire-line"></div><div class="wire-line medium"></div></div>
+                        <div style="flex: 1;"><div class="wire-line"></div><div class="wire-line medium"></div></div>
+                    </div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Full Stack Developer</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Fullstack</span>
+                            <span class="t-tag">Professional</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Balanced layout emphasizing both frontend and backend expertise evenly.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-fullstack')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 4. Data Analyst Resume -->
+            <div class="template-card" data-role="data" data-exp="experienced" data-style="minimal">
+                <div class="template-preview">
+                    <div class="wire-header" style="background:#0f172a;"></div>
+                    <div class="wire-line medium"></div>
+                    <br>
+                    <div class="wire-line"></div>
+                    <div class="wire-line"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Data Analyst</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Data</span>
+                            <span class="t-tag">Minimal</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Clean and metrics-driven design to highlight SQL, Python, and BI tools.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-data')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 5. Mechanical Design Engineer Resume -->
+            <div class="template-card" data-role="mechanical" data-exp="experienced" data-style="corporate">
+                <div class="template-preview" style="border-top: 10px solid #1e293b;">
+                    <div class="wire-header"></div>
+                    <div class="wire-line"></div>
+                    <div class="wire-line short"></div>
+                    <br>
+                    <div class="wire-line"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Mechanical Engineer</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Mechanical</span>
+                            <span class="t-tag">Corporate</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Traditional, highly structured layout preferred by core engineering firms.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-mechanical')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 6. Fresher Resume -->
+            <div class="template-card" data-role="swe,frontend,fullstack,data,mechanical" data-exp="fresher" data-style="modern">
+                <div class="template-preview">
+                    <div class="wire-header center" style="width:80%;"></div>
+                    <div class="wire-line medium" style="margin: 0 auto 15px auto;"></div>
+                    <div class="wire-line"></div>
+                    <div class="wire-line"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Fresher Canvas</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">All Roles</span>
+                            <span class="t-tag">Fresher</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Focuses heavily on Education, Academic Projects, and extracurricular activities.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-fresher')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 7. Experienced Professional Resume -->
+            <div class="template-card" data-role="swe,frontend,fullstack,data,mechanical" data-exp="experienced" data-style="professional">
+                <div class="template-preview" style="background:#f1f5f9;">
+                    <div class="wire-header" style="height: 40px;"></div>
+                    <div class="wire-line"></div>
+                    <div class="wire-line"></div>
+                    <div class="wire-line medium"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Executive Professional</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">All Roles</span>
+                            <span class="t-tag">Experienced</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Dense layout designed to fit 5+ years of extensive work history on one page.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-experienced')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 8. Modern ATS Resume -->
+            <div class="template-card" data-role="swe,frontend,fullstack" data-exp="fresher,experienced" data-style="modern">
+                <div class="template-preview" style="border-left: 8px solid #3b82f6;">
+                    <div class="wire-header"></div>
+                    <div class="wire-line short"></div>
+                    <br>
+                    <div class="wire-line"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Modern ATS Format</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Tech</span>
+                            <span class="t-tag">Modern</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Extremely high parsing accuracy for Workday, Taleo, and Greenhouse systems.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-modern')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 9. Corporate Resume -->
+            <div class="template-card" data-role="data,mechanical" data-exp="experienced" data-style="corporate">
+                <div class="template-preview" style="padding-top: 2rem;">
+                    <div style="border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 10px;">
+                        <div class="wire-header center"></div>
+                    </div>
+                    <div class="wire-line"></div>
+                    <div class="wire-line medium"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Standard Corporate</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Traditional</span>
+                            <span class="t-tag">Corporate</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">The classic black-and-white, highly conservative template for legacy companies.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-corporate')">Use Template</button>
+                </div>
+            </div>
+
+            <!-- 10. Minimal Clean Resume -->
+            <div class="template-card" data-role="frontend,swe" data-exp="fresher,experienced" data-style="minimal">
+                <div class="template-preview" style="background:#fff;">
+                    <div class="wire-header" style="width: 30%; background:#94a3b8;"></div>
+                    <div class="wire-line" style="background:#e2e8f0;"></div>
+                    <br>
+                    <div class="wire-header" style="width: 20%; height:20px; background:#94a3b8;"></div>
+                    <div class="wire-line" style="background:#e2e8f0;"></div>
+                </div>
+                <div class="template-info">
+                    <div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Minimalistic Clean</h3>
+                        <div class="template-tags">
+                            <span class="t-tag">Design</span>
+                            <span class="t-tag">Minimal</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Focuses heavily on white space and elegant typography. Highly readable.</p>
+                    </div>
+                    <button class="btn btn-outline btn-use-template" onclick="useTemplate('template-minimal')">Use Template</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Career Pilot. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Filtering Logic
+        const roleFilter = document.getElementById('filter-role');
+        const expFilter = document.getElementById('filter-exp');
+        const styleFilter = document.getElementById('filter-style');
+        const cards = document.querySelectorAll('.template-card');
+
+        function applyFilters() {
+            const role = roleFilter.value;
+            const exp = expFilter.value;
+            const style = styleFilter.value;
+
+            cards.forEach(card => {
+                const cardRoles = card.getAttribute('data-role').split(',');
+                const cardExps = card.getAttribute('data-exp').split(',');
+                const cardStyle = card.getAttribute('data-style');
+
+                const matchRole = role === 'all' || cardRoles.includes(role);
+                const matchExp = exp === 'all' || cardExps.includes(exp);
+                const matchStyle = style === 'all' || cardStyle === style;
+
+                if (matchRole && matchExp && matchStyle) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        roleFilter.addEventListener('change', applyFilters);
+        expFilter.addEventListener('change', applyFilters);
+        styleFilter.addEventListener('change', applyFilters);
+
+        // Routing to editor
+        function useTemplate(templateId) {
+            // Save selected template to localStorage
+            localStorage.setItem('selected_resume_template', templateId);
+            window.location.href = 'resume-editor.html';
+        }
+    </script>
+</body>
+</html>

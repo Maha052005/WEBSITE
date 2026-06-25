@@ -1,0 +1,11 @@
+- [x] Redesign core variables and classes in `css/index.css` (light-accented slate/indigo theme)
+- [x] Update `css/resume.css` to match the new design system
+- [x] Redesign Landing Page (`index.html`)
+- [x] Redesign mock interviews session room in `interview-session.html` (Zoom-like interface)
+- [x] Redesign feedback dashboard in `interview-feedback.html` (Stripe-like analytics)
+- [x] Redesign template gallery in `resume-templates.html`
+- [ ] Transform `interview-lobby.html` into a fully featured User Dashboard with tabs (Overview, Mocks, Coding, Roadmaps, Job Scanner, Tracker, Profile, Billing)
+- [ ] Implement Coding & Aptitude sub-tabs (Aptitude, Coding Arena, Core CS, Placements) in `interview-lobby.html`
+- [ ] Implement MCQ solver practice engine with feedback & explanations
+- [ ] Implement sandbox coding IDE compiler playground with output window & AI Hint system
+- [ ] Integrate recruiter logo filter grid and progress statistics tracking

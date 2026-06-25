@@ -1,0 +1,789 @@
+/* Career Roadmap Styling Custom Rules */
+
+/* Main Layout */
+.roadmap-layout-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 1.5rem;
+    align-items: flex-start;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@media (max-width: 1024px) {
+    .roadmap-layout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.roadmap-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.roadmap-right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Career Select and Dropdowns */
+.career-selector-card {
+    padding: 1.25rem !important;
+}
+
+.form-group-roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.form-group-roadmap label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.select-control {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 0.85rem;
+    outline: none;
+    transition: var(--transition-fast);
+    cursor: pointer;
+}
+
+.select-control:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Quick Select Cards */
+.quick-roles-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.quick-role-btn {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.quick-role-btn:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+}
+
+.quick-role-btn.active {
+    background: rgba(79, 70, 229, 0.06);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* Career Info Card */
+.salary-metrics-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-top: 0.5rem;
+}
+
+.salary-tier {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.salary-tier-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.salary-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.salary-bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+}
+
+.salary-bar-fill.entry {
+    background: #93c5fd; /* Soft Blue */
+}
+
+.salary-bar-fill.mid {
+    background: var(--accent-primary);
+}
+
+.salary-bar-fill.senior {
+    background: #10b981; /* Success Green */
+}
+
+/* Badges Unlocked Grid */
+.badges-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem;
+    position: relative;
+    cursor: default;
+    transition: var(--transition-normal);
+}
+
+.badge-item i {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    transition: var(--transition-normal);
+}
+
+.badge-item.unlocked {
+    background: rgba(16, 185, 129, 0.04);
+    border-color: var(--success);
+}
+
+.badge-item.unlocked i {
+    color: var(--success);
+    transform: scale(1.1);
+}
+
+.badge-item.locked {
+    opacity: 0.5;
+}
+
+.badge-item.locked:hover {
+    opacity: 0.8;
+}
+
+/* Tooltip on hover */
+.badge-item[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all var(--transition-fast);
+    z-index: 10;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.badge-item[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
+
+/* Roadmap Tabs & Panels */
+.roadmap-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.roadmap-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.roadmap-tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.roadmap-tab-btn.active {
+    color: var(--accent-primary);
+    border-bottom-color: var(--accent-primary);
+}
+
+.roadmap-panel-view {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.roadmap-panel-view.active {
+    display: flex;
+}
+
+/* Phased Timeline */
+.timeline-phases {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.timeline-phases::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.45rem;
+    width: 2px;
+    background: var(--border-color);
+}
+
+.phase-container {
+    position: relative;
+}
+
+.phase-marker {
+    position: absolute;
+    left: -1.5rem;
+    top: 0.2rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--border-color);
+    z-index: 2;
+    transition: var(--transition-normal);
+}
+
+.phase-container.active .phase-marker {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary);
+}
+
+.phase-container.completed .phase-marker {
+    border-color: var(--success);
+    background: var(--success);
+}
+
+.phase-header-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.phase-title-tag {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.phase-percent-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+/* Timeline Skills List */
+.skills-list-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.skill-row-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    transition: var(--transition-normal);
+}
+
+.skill-row-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.skill-row-card.checked {
+    border-color: rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.01);
+}
+
+.skill-flex {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    justify-content: space-between;
+}
+
+.skill-checkbox-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.skill-checkbox {
+    margin-top: 0.2rem;
+    cursor: pointer;
+    accent-color: var(--success);
+    width: 15px;
+    height: 15px;
+}
+
+.skill-info-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.skill-name-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.skill-row-card.checked .skill-name-label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.skill-description {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Resources & Details Dropdown */
+.skill-expand-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 0.2rem;
+    font-size: 0.8rem;
+    transition: var(--transition-fast);
+}
+
+.skill-expand-btn:hover {
+    color: var(--text-primary);
+}
+
+.skill-resources-dropdown {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.resource-link-item {
+    font-size: 0.75rem;
+    color: var(--accent-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.resource-link-item:hover {
+    color: var(--accent-primary-hover);
+    text-decoration: underline;
+}
+
+.resource-link-item i {
+    font-size: 0.7rem;
+}
+
+/* Projects Card List */
+.projects-section-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.projects-flow-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.project-card-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    transition: var(--transition-normal);
+}
+
+.project-card-item:hover {
+    border-color: var(--border-hover);
+}
+
+.project-badge-difficulty {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    width: fit-content;
+    margin-bottom: 0.5rem;
+}
+
+.project-badge-difficulty.easy {
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--success);
+}
+
+.project-badge-difficulty.medium {
+    background: rgba(245, 158, 11, 0.08);
+    color: var(--warning);
+}
+
+.project-badge-difficulty.hard {
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--danger);
+}
+
+.project-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.project-desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    margin-bottom: 0.5rem;
+}
+
+.project-tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.project-tech-tag {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+/* Certifications Panel */
+.certs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+    .certs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cert-card-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: var(--transition-fast);
+}
+
+.cert-card-item:hover {
+    border-color: var(--border-hover);
+}
+
+.cert-card-icon {
+    font-size: 1.5rem;
+    color: var(--warning);
+}
+
+.cert-card-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-card-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.cert-card-issuer {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* AI Career Advisor Chat Console */
+.ai-advisor-container {
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    height: 480px;
+    overflow: hidden;
+}
+
+.ai-chat-history {
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #fafbfd;
+}
+
+.ai-chat-bubble {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.ai-chat-bubble.bot {
+    background: #ffffff;
+    color: var(--text-primary);
+    align-self: flex-start;
+    border: 1px solid var(--border-color);
+    border-top-left-radius: 2px;
+}
+
+.ai-chat-bubble.user {
+    background: var(--accent-primary);
+    color: #ffffff;
+    align-self: flex-end;
+    border-top-right-radius: 2px;
+}
+
+.ai-chat-bubble p {
+    color: inherit;
+    margin-bottom: 0.25rem;
+}
+
+.ai-chat-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-chat-bubble ul, .ai-chat-bubble ol {
+    padding-left: 1.25rem;
+    margin-top: 0.25rem;
+}
+
+.ai-chat-bubble li {
+    margin-bottom: 0.2rem;
+}
+
+.ai-chat-bubble strong {
+    font-weight: 700;
+}
+
+.ai-chat-bubble code {
+    background: rgba(0,0,0,0.06);
+    padding: 0.1rem 0.25rem;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+.ai-chat-bubble.user code {
+    background: rgba(255,255,255,0.15);
+}
+
+.ai-chat-typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    align-self: flex-start;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-5px); }
+}
+
+/* Quick Actions Console */
+.ai-quick-actions-bar {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    background: #ffffff;
+}
+
+.quick-action-pill {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.quick-action-pill:hover {
+    background: rgba(79, 70, 229, 0.05);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+}
+
+/* Chat Input Area */
+.ai-chat-input-area {
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    display: flex;
+    gap: 0.5rem;
+    background: #ffffff;
+}
+
+.ai-input-control {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.ai-input-control:focus {
+    border-color: var(--accent-primary);
+}
+
+.ai-send-btn {
+    background: var(--accent-primary);
+    border: none;
+    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-send-btn:hover {
+    background: var(--accent-primary-hover);
+}
+
+.ai-send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Growth Forecast Label */
+.growth-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background: rgba(16, 185, 129, 0.08);
+    color: var(--success);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    width: fit-content;
+}

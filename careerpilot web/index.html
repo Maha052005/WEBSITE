@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Pilot | AI-Powered Career Growth & Interview Prep</title>
+    <meta name="description" content="Career Pilot is your ultimate platform for interview preparation, resume building, and career growth, tailored for students, freshers, and professionals.">
+    <link rel="stylesheet" href="./css/index.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container flex-between">
+            <a href="#" class="nav-logo">
+                <i class="fa-solid fa-plane-up text-gradient"></i> Career Pilot
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#paths" class="nav-link">Paths</a></li>
+                <li><a href="interview-lobby.html?tab=mocks" class="nav-link">Mock Interviews</a></li>
+                <li><a href="interview-lobby.html?tab=practice" class="nav-link">Practice</a></li>
+                <li><a href="interview-lobby.html?tab=billing" class="nav-link">Premium</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="interview-lobby.html?tab=profile" class="btn btn-outline">Log In</a>
+                <a href="interview-lobby.html?tab=overview" class="btn btn-primary">Get Started</a>
+            </div>
+            
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Master Your <span class="text-gradient">Career Path</span> with AI</h1>
+                <p>The ultimate AI-powered platform for students, freshers, and working professionals. Ace your interviews, build ATS-friendly resumes, and track your growth.</p>
+                <div class="hero-cta">
+                    <a href="interview-lobby.html?tab=mocks" class="btn btn-primary">Try Mock Interview</a>
+                    <a href="#features" class="btn btn-outline">Explore Features</a>
+                </div>
+            </div>
+            <div class="hero-image glass-card dashboard-preview">
+                <div class="dashboard-placeholder">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <h3>Enterprise Dashboard</h3>
+                    <p>Redesigned mock interviews, resume feedback, and application metrics in one consolidated view.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Supercharge Your <span class="text-gradient-secondary">Preparation</span></h2>
+                <p>Everything you need to secure your dream job in one unified platform.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3>AI Mock Interviews</h3>
+                    <p>Experience real-time AI-driven technical and HR mock interviews with detailed feedback and performance analytics.</p>
+                    <a href="interview-lobby.html?tab=mocks" class="feature-link">Start Prep <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3>ATS Resume Builder</h3>
+                    <p>Craft professional resumes with our smart builder and get instant ATS compatibility scores and improvement tips.</p>
+                    <a href="resume-templates.html" class="feature-link">Build Resume <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3>Coding & Aptitude</h3>
+                    <p>Practice thousands of technical MCQs, coding challenges, and aptitude tests tailored to your target companies.</p>
+                    <a href="interview-lobby.html?tab=practice" class="feature-link">Practice Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3>Career Roadmaps</h3>
+                    <p>Get personalized learning paths and skill gap analysis to transition smoothly into your desired role.</p>
+                    <a href="interview-lobby.html?tab=roadmaps" class="feature-link">View Paths <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3>Application Tracker</h3>
+                    <p>Manage all your job applications, schedule interviews, and organize your job search effectively.</p>
+                    <a href="interview-lobby.html?tab=tracker" class="feature-link">Track Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>Job Match Scoring</h3>
+                    <p>Upload your resume and a job description to instantly see your match percentage and missing keywords.</p>
+                    <a href="interview-lobby.html?tab=scanner" class="feature-link">Scan Match <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Paths -->
+    <section class="paths" id="paths">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tailored For <span class="text-gradient">Your Stage</span></h2>
+                <p>Personalized dashboards and resources depending on where you are in your career journey.</p>
+            </div>
+            
+            <div class="paths-grid">
+                <!-- Path 1 -->
+                <div class="path-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3>Students</h3>
+                    <p>Focus on foundation building. Access campus placement drives, aptitude practice, and basic coding tutorials.</p>
+                    <a href="interview-lobby.html?tab=roadmaps" class="btn btn-outline">Explore Student Path</a>
+                </div>
+                
+                <!-- Path 2 -->
+                <div class="path-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                    <h3>Freshers</h3>
+                    <p>Bridge the gap between college and industry. Practice company-specific interviews, build projects, and get ATS resume help.</p>
+                    <a href="interview-lobby.html?tab=roadmaps" class="btn btn-outline">Explore Fresher Path</a>
+                </div>
+                
+                <!-- Path 3 -->
+                <div class="path-card glass-card">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h3>Professionals</h3>
+                    <p>Level up your career. Focus on system design, architectural interviews, leadership skills, and salary negotiation insights.</p>
+                    <a href="interview-lobby.html?tab=roadmaps" class="btn btn-outline">Explore Pro Path</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="nav-logo" style="margin-bottom: 1rem;">
+                        <i class="fa-solid fa-plane-up text-gradient"></i> Career Pilot
+                    </a>
+                    <p>Your AI-powered companion for career growth, interview preparation, and securing your dream job.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="interview-lobby.html?tab=mocks">Mock Interviews</a></li>
+                        <li><a href="resume-templates.html">Resume Builder</a></li>
+                        <li><a href="interview-lobby.html?tab=practice">Practice Tests</a></li>
+                        <li><a href="interview-lobby.html?tab=tracker">Job Tracker</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="interview-lobby.html?tab=roadmaps">Career Roadmaps</a></li>
+                        <li><a href="#">Interview Experiences</a></li>
+                        <li><a href="#">Salary Insights</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="interview-lobby.html?tab=billing">Pricing</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Career Pilot. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>

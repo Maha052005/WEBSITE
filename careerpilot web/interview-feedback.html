@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Feedback & Analytics | Career Pilot</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container flex-between">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-plane-up text-gradient"></i> Career Pilot
+            </a>
+            <div class="nav-actions">
+                <a href="interview-lobby.html?tab=mocks" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="text-gradient-secondary">Performance Feedback</h1>
+            <p style="color: var(--text-secondary);">Here is a detailed analysis of your simulated interview performance.</p>
+        </div>
+    </header>
+
+    <!-- Dashboard Main -->
+    <main class="container" style="padding-bottom: var(--spacing-xl); max-width: 1100px;">
+        <div class="feedback-grid">
+            <!-- Left Card: Scoring Summary -->
+            <div class="glass-card score-summary-card" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: var(--spacing-lg);">
+                <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);">Overall Readiness</h3>
+                <div class="circle-progress-wrapper">
+                    <svg class="circle-progress-svg">
+                        <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                        <circle id="score-circle" class="circle-fill" cx="80" cy="80" r="70"></circle>
+                    </svg>
+                    <div class="circle-text" id="overall-score-txt">0%</div>
+                </div>
+                
+                <!-- Metric Progress Bars -->
+                <div class="metric-bars">
+                    <!-- Metric 1 -->
+                    <div class="metric-bar-item">
+                        <div class="metric-label-val">
+                            <span>Technical Accuracy</span>
+                            <span id="metric-tech-val">0%</span>
+                        </div>
+                        <div class="metric-track">
+                            <div class="metric-fill" id="metric-tech-fill"></div>
+                        </div>
+                    </div>
+                    <!-- Metric 2 -->
+                    <div class="metric-bar-item">
+                        <div class="metric-label-val">
+                            <span>Communication Pace</span>
+                            <span id="metric-pace-val">0%</span>
+                        </div>
+                        <div class="metric-track">
+                            <div class="metric-fill" id="metric-pace-fill"></div>
+                        </div>
+                    </div>
+                    <!-- Metric 3 -->
+                    <div class="metric-bar-item">
+                        <div class="metric-label-val">
+                            <span>Confidence</span>
+                            <span id="metric-conf-val">0%</span>
+                        </div>
+                        <div class="metric-track">
+                            <div class="metric-fill" id="metric-conf-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Card: Strength/Weakness and Suggestions -->
+            <div class="glass-card analysis-details-card" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: var(--spacing-lg);">
+                <div>
+                    <h3 class="feedback-section-title">Core Strengths & Weaknesses</h3>
+                    <div class="strengths-weaknesses">
+                        <div>
+                            <p style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">STRENGTHS</p>
+                            <div class="tag-container" id="strengths-tags">
+                                <span class="tag tag-strength">N/A</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase;">WEAKNESSES</p>
+                            <div class="tag-container" id="weaknesses-tags">
+                                <span class="tag tag-weakness">N/A</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="feedback-section-title">Communication Insights</h3>
+                    <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.5;" id="comm-feedback-txt">
+                        Analyzing your response dynamics...
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="feedback-section-title">Actionable Suggestions</h3>
+                    <ul id="suggestions-list" style="padding-left: 1.25rem; font-size: 0.95rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;">
+                        <li>No suggestions available.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question-by-Question breakdown -->
+        <section class="glass-card" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+            <h2 class="text-gradient" style="font-size: 1.4rem; margin-bottom: var(--spacing-lg); font-weight: 700;">Question Breakdown</h2>
+            <div class="qa-review-list" id="qa-review-list">
+                <!-- Dynamic Content insertion -->
+            </div>
+        </section>
+
+        <!-- CTA Actions -->
+        <div class="page-footer-actions" style="display: flex; gap: var(--spacing-sm); justify-content: flex-end;">
+            <button id="retry-btn" class="btn btn-primary" style="font-weight: 600;">
+                <i class="fa-solid fa-rotate-left"></i> Retake Interview
+            </button>
+            <a href="interview-lobby.html?tab=mocks" class="btn btn-outline" style="font-weight: 600;">
+                <i class="fa-solid fa-list-check"></i> Choose Another Topic
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Career Pilot. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Script loading feedback rendering logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sessionId = urlParams.get('id');
+            
+            const history = JSON.parse(localStorage.getItem('interview_history') || '[]');
+            // Find current session. If no ID provided, load the last one.
+            const session = sessionId 
+                ? history.find(s => s.id === sessionId) 
+                : history[history.length - 1];
+
+            if (!session) {
+                alert('Session not found.');
+                window.location.href = 'interview-lobby.html';
+                return;
+            }
+
+            // Bind overall scores
+            document.getElementById('overall-score-txt').textContent = `${session.score}%`;
+            
+            // Draw progress circle SVG
+            const scoreCircle = document.getElementById('score-circle');
+            const radius = scoreCircle.r.baseVal.value;
+            const circumference = 2 * Math.PI * radius;
+            const offset = circumference - (session.score / 100) * circumference;
+            scoreCircle.style.strokeDasharray = `${circumference}`;
+            scoreCircle.style.strokeDashoffset = `${offset}`;
+
+            // Bind metric scores
+            document.getElementById('metric-tech-val').textContent = `${session.metrics.tech}%`;
+            document.getElementById('metric-tech-fill').style.width = `${session.metrics.tech}%`;
+
+            document.getElementById('metric-pace-val').textContent = `${session.metrics.pace}%`;
+            document.getElementById('metric-pace-fill').style.width = `${session.metrics.pace}%`;
+
+            document.getElementById('metric-conf-val').textContent = `${session.metrics.confidence}%`;
+            document.getElementById('metric-conf-fill').style.width = `${session.metrics.confidence}%`;
+
+            // Strengths and weaknesses tags
+            const strengthsContainer = document.getElementById('strengths-tags');
+            strengthsContainer.innerHTML = '';
+            session.analysis.strengths.forEach(s => {
+                const span = document.createElement('span');
+                span.className = 'tag tag-strength';
+                span.textContent = s;
+                strengthsContainer.appendChild(span);
+            });
+
+            const weaknessesContainer = document.getElementById('weaknesses-tags');
+            weaknessesContainer.innerHTML = '';
+            session.analysis.weaknesses.forEach(w => {
+                const span = document.createElement('span');
+                span.className = 'tag tag-weakness';
+                span.textContent = w;
+                weaknessesContainer.appendChild(span);
+            });
+
+            // Communication feedback
+            document.getElementById('comm-feedback-txt').innerHTML = `
+                Your answers had an average length of <strong>${session.analysis.avgLength} characters</strong>. 
+                We detected <strong>${session.analysis.fillers} filler words</strong> (such as 'um', 'uh', 'like', 'actually'). 
+                ${session.analysis.fillers > 3 
+                    ? "Try to pace yourself and pause instead of using fillers." 
+                    : "Excellent pacing and clear vocabulary usage."
+                }
+            `;
+
+            // Suggestions
+            const suggestionsList = document.getElementById('suggestions-list');
+            suggestionsList.innerHTML = '';
+            session.analysis.suggestions.forEach(sug => {
+                const li = document.createElement('li');
+                li.textContent = sug;
+                suggestionsList.appendChild(li);
+            });
+
+            // Q&A list breakdown
+            const qaList = document.getElementById('qa-review-list');
+            qaList.innerHTML = '';
+            let qCounter = 1;
+            session.questions.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'glass-card qa-card';
+                card.style.marginBottom = '1.5rem';
+                
+                // Color highlight for each Q/A score
+                const qaScore = q.accuracy;
+                let colorClass = 'tag-weakness';
+                if (qaScore >= 80) colorClass = 'tag-strength';
+                else if (qaScore >= 50) colorClass = '';
+
+                let qLabel = "";
+                if (q.isFollowUp) {
+                    qLabel = `<span style="color: var(--accent-blue);"><i class="fa-solid fa-reply"></i> Follow-up:</span>`;
+                    card.style.borderLeftColor = 'var(--accent-blue)';
+                    card.style.marginLeft = '2rem';
+                } else {
+                    qLabel = `Q${qCounter}:`;
+                    qCounter++;
+                }
+
+                card.innerHTML = `
+                    <div class="qa-question">${qLabel} ${q.text}</div>
+                    <div class="qa-user-answer"><strong>Your Answer:</strong> ${q.userAnswer || "<i>No answer provided.</i>"}</div>
+                    <div class="qa-ideal-answer"><strong>Ideal Answer Guide:</strong> ${q.idealAnswer}</div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
+                        <span class="qa-score-badge ${colorClass}">Accuracy Score: ${q.accuracy}%</span>
+                        <span style="font-size:0.85rem; color:var(--text-muted);">Keywords matched: ${q.matchedKeywords.join(', ') || 'None'}</span>
+                    </div>
+                `;
+                qaList.appendChild(card);
+            });
+
+            // Retry button handler
+            document.getElementById('retry-btn').addEventListener('click', () => {
+                window.location.href = `interview-session.html?role=${session.role}&level=${session.level}&category=${session.category}&mode=${session.mode}`;
+            });
+        });
+    </script>
+</body>
+</html>

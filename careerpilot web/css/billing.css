@@ -1,0 +1,250 @@
+/* Career Pilot - Premium Membership & Billing Stylesheet */
+
+/* Pricing Toggle Pill Switch */
+.billing-switcher-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.billing-switch-pills {
+    display: flex;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    padding: 0.25rem;
+    border-radius: var(--radius-full);
+}
+
+.billing-switch-btn {
+    background: transparent;
+    border: none;
+    padding: 0.45rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.billing-switch-btn.active {
+    background: #ffffff;
+    color: var(--accent-primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.discount-badge {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    margin-left: 0.25rem;
+}
+
+/* Pricing Grid Cards */
+.billing-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+}
+
+.billing-plan-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: all var(--transition-normal);
+    position: relative;
+}
+
+.billing-plan-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.04);
+}
+
+.billing-plan-card.premium-pro {
+    border-color: var(--accent-primary);
+    background: linear-gradient(180deg, #ffffff 0%, rgba(79, 70, 229, 0.01) 100%);
+    box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.05);
+}
+
+.billing-plan-card.premium-pro:hover {
+    box-shadow: 0 12px 25px -4px rgba(79, 70, 229, 0.1);
+}
+
+.billing-plan-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+}
+
+.plan-price-large {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin: 0.5rem 0;
+}
+
+.plan-price-large span {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.plan-features-bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.plan-features-bullet-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.plan-features-bullet-list li i.fa-circle-check {
+    color: var(--success);
+}
+
+.plan-features-bullet-list li i.fa-circle-xmark {
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+/* Feature Comparison Table Matrix */
+.billing-matrix-wrapper {
+    margin-top: 2rem;
+}
+
+.billing-matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.billing-matrix-table th {
+    font-weight: 700;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    border-bottom: 2px solid var(--border-color);
+    background: var(--bg-primary);
+}
+
+.billing-matrix-table td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.billing-matrix-table tr:hover td {
+    background: rgba(79, 70, 229, 0.01);
+}
+
+/* Simulated Payment Gateway Drawer Checkout Modal */
+.payment-modal-tab-headers {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+    gap: 0.25rem;
+}
+
+.payment-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.payment-tab-btn.active {
+    color: var(--accent-primary);
+    border-bottom-color: var(--accent-primary);
+}
+
+.payment-method-panel {
+    display: none;
+    margin-bottom: 1rem;
+}
+
+.payment-method-panel.active {
+    display: block;
+}
+
+/* Subscription Dashboard visual widgets */
+.billing-active-status-card {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%);
+    border: 1px solid rgba(79, 70, 229, 0.15);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.crown-badge-glow {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--warning) 0%, #d97706 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+}
+
+/* Billing address log, Invoices logs */
+.billing-history-section {
+    margin-top: 1.5rem;
+}
+
+/* Promo Validation highlight */
+.promo-code-applied-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0.75rem;
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    color: #065f46;
+}
+
+.invoice-status-pill {
+    padding: 0.15rem 0.4rem;
+    border-radius: var(--radius-full);
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.status-paid { background: rgba(16, 185, 129, 0.08); color: var(--success); }
+.status-pending { background: rgba(245, 158, 11, 0.08); color: var(--warning); }
+.status-failed { background: rgba(239, 68, 68, 0.08); color: var(--danger); }

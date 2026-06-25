@@ -1,0 +1,506 @@
+/* Job Application Tracker Stylesheet */
+
+/* Tabs Toggles */
+.tracker-view-selector-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.tracker-view-tabs {
+    display: flex;
+    gap: 0.25rem;
+    background: var(--bg-tertiary);
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.tracker-view-btn {
+    background: transparent;
+    border: none;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: var(--transition-fast);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tracker-view-btn.active {
+    background: #ffffff;
+    color: var(--accent-primary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Kanban Board Container */
+.kanban-board-wrapper {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    align-items: flex-start;
+}
+
+/* Custom Scrollbar for Kanban Board */
+.kanban-board-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+.kanban-board-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+.kanban-board-wrapper::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+.kanban-board-wrapper::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+.kanban-board-col {
+    flex: 0 0 280px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 700px;
+    min-height: 450px;
+}
+
+.kanban-col-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.85rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.kanban-col-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.kanban-col-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-full);
+}
+
+.kanban-col-cards-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 380px;
+    padding: 0.2rem;
+}
+
+.kanban-col-cards-feed.drag-over-col {
+    background: rgba(79, 70, 229, 0.03);
+    border: 2px dashed var(--accent-primary);
+    border-radius: var(--radius-sm);
+}
+
+/* Draggable Kanban Card */
+.tracker-kanban-card {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem;
+    cursor: grab;
+    transition: all var(--transition-normal);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    position: relative;
+    user-select: none;
+}
+
+.tracker-kanban-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    transform: translateY(-2px);
+}
+
+.tracker-kanban-card:active {
+    cursor: grabbing;
+}
+
+.tracker-card-priority-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-top-left-radius: var(--radius-sm);
+    border-top-right-radius: var(--radius-sm);
+}
+
+.priority-high { background: var(--danger); }
+.priority-medium { background: var(--warning); }
+.priority-low { background: var(--success); }
+
+.tracker-card-company {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.15rem;
+}
+
+.tracker-card-role {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.35rem;
+}
+
+.tracker-card-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 0.4rem;
+}
+
+.tracker-card-date {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+.tracker-card-source-badge {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+/* List View Table styling */
+.tracker-list-search-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.tracker-table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.tracker-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.tracker-list-table th {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    user-select: none;
+}
+
+.tracker-list-table th:hover {
+    background: var(--bg-tertiary);
+}
+
+.tracker-list-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.tracker-list-table tr:last-child td {
+    border-bottom: none;
+}
+
+.tracker-list-table tr:hover td {
+    background: rgba(79, 70, 229, 0.01);
+}
+
+/* Calendar View Grid */
+.calendar-view-panel {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+}
+
+.calendar-header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.calendar-month-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.calendar-grid-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.calendar-days-matrix {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 95px;
+    gap: 2px;
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.calendar-cell-day {
+    background: #ffffff;
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    position: relative;
+    overflow-y: auto;
+}
+
+.calendar-cell-day.other-month {
+    background: var(--bg-primary);
+    opacity: 0.5;
+}
+
+.calendar-day-number {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.calendar-cell-day.today .calendar-day-number {
+    background: var(--accent-primary);
+    color: #ffffff;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-event-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.event-interview {
+    background: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.2);
+    color: var(--accent-primary);
+}
+
+.event-deadline {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: var(--danger);
+}
+
+/* Modals Overlay & Content */
+.tracker-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.tracker-modal-content {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+}
+
+.tracker-modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-primary);
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+}
+
+.tracker-modal-header h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.tracker-modal-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: var(--transition-fast);
+}
+
+.tracker-modal-close-btn:hover {
+    color: var(--text-primary);
+}
+
+.tracker-modal-body {
+    padding: 1.5rem;
+}
+
+.tracker-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 600px) {
+    .tracker-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modal details tab selector */
+.tracker-modal-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+}
+
+.tracker-modal-tab-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: var(--transition-fast);
+}
+
+.tracker-modal-tab-btn.active {
+    color: var(--accent-primary);
+    border-bottom-color: var(--accent-primary);
+}
+
+/* Activity history list */
+.tracker-activity-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+    padding-left: 1.25rem;
+}
+
+.tracker-activity-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0.35rem;
+    width: 2px;
+    background: var(--border-color);
+}
+
+.activity-timeline-item {
+    position: relative;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.activity-timeline-dot {
+    position: absolute;
+    left: -1.25rem;
+    top: 0.2rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-color);
+    border: 2px solid #ffffff;
+}
+
+.activity-timeline-item.active .activity-timeline-dot {
+    background: var(--accent-primary);
+}
+
+.activity-time-stamp {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+
+/* AI preparation block inside details */
+.tracker-ai-insights-box {
+    background: rgba(79, 70, 229, 0.02);
+    border: 1px dashed rgba(79, 70, 229, 0.3);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}

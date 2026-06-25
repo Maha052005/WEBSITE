@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Interview Session | Career Pilot</title>
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container flex-between">
+            <a href="index.html" class="nav-logo">
+                <i class="fa-solid fa-plane-up text-gradient"></i> Career Pilot
+            </a>
+            <div class="nav-actions">
+                <button id="end-session-btn" class="btn btn-danger" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                    <i class="fa-solid fa-circle-stop"></i> End Session
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Session Layout Main -->
+    <main class="container" style="padding-top: 120px; max-width: 1100px; padding-bottom: var(--spacing-xl);">
+        <div class="session-layout">
+            <!-- Left Panel: Interviewer Info -->
+            <div class="glass-card avatar-container" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: var(--spacing-lg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                <div id="avatar" class="avatar-box" style="width: 120px; height: 120px; border-radius: 50%; background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--accent-primary); margin-bottom: 1rem; border: 2px solid var(--border-color);">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <div class="interviewer-name" id="interviewer-name" style="font-weight: 700; font-size: 1.15rem; color: var(--text-primary);">AI Career Coach</div>
+                <div class="interviewer-status" style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">
+                    <span class="status-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--success);"></span>
+                    <span id="status-text">Online & Listening</span>
+                </div>
+                
+                <!-- Voice feedback volume settings -->
+                <div style="margin-top: 2rem; display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary); font-size: 0.85rem;">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>Voice Narration</span>
+                    <input type="checkbox" id="narration-toggle" checked style="cursor: pointer; accent-color: var(--accent-primary);">
+                </div>
+            </div>
+
+            <!-- Right Panel: Active Question Board -->
+            <div class="glass-card chat-container" style="background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color); padding: var(--spacing-lg); display: flex; flex-direction: column; justify-content: space-between;">
+                <div class="question-panel" style="border-bottom: 1px solid var(--border-color); padding-bottom: var(--spacing-md);">
+                    <div class="flex-between progress-header" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                        <span id="q-counter">Question 1 of 5</span>
+                        <span class="timer-ring" style="font-weight: 700; color: var(--text-primary);"><i class="fa-regular fa-clock" style="color: var(--accent-primary);"></i> <span id="timer-val">00:00</span></span>
+                    </div>
+                    <div class="progress-bar-bg" style="background: var(--bg-tertiary); height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 1.25rem;">
+                        <div class="progress-bar-fill" id="progress-bar" style="background: var(--accent-primary); height: 100%; width: 20%; transition: width 0.3s ease;"></div>
+                    </div>
+                    <div class="question-text" id="question-text" style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary); line-height: 1.45;">
+                        Loading interview question...
+                    </div>
+                    <div style="margin-top: 0.75rem;">
+                        <button class="btn btn-outline btn-sm" id="repeat-voice-btn" style="font-size: 0.8rem; font-weight: 600; padding: 0.4rem 0.8rem;">
+                            <i class="fa-solid fa-volume-low"></i> Repeat Question
+                        </button>
+                    </div>
+                </div>
+
+                <div class="answer-panel" style="margin-top: var(--spacing-md); display: flex; flex-direction: column; gap: var(--spacing-md);">
+                    <div class="answer-input-wrapper">
+                        <textarea class="answer-textarea" id="answer-input" placeholder="Type your response here or click the microphone to speak..." style="width: 100%; min-height: 140px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem; font-family: var(--font-main); font-size: 0.95rem; resize: none; background: var(--bg-primary); color: var(--text-primary); outline: none;"></textarea>
+                    </div>
+
+                    <!-- Audio visualizer (only visible during recording) -->
+                    <div class="visualizer-box" id="visualizer-box" style="display: none; align-items: center; gap: 4px;">
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <div class="vis-bar active"></div>
+                        <span style="font-size: 0.85rem; color: var(--accent-primary); margin-left: 0.5rem; font-weight: 600;">Listening...</span>
+                    </div>
+
+                    <div class="session-controls" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <!-- Recording mic button -->
+                            <button id="mic-btn" class="btn btn-outline" style="border-radius: 50%; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; transition: var(--transition-fast);">
+                                <i class="fa-solid fa-microphone" style="font-size: 1.1rem;"></i>
+                            </button>
+                            <span id="mic-status-label" style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 500;">Click to Record Voice</span>
+                        </div>
+                        
+                        <button id="submit-answer-btn" class="btn btn-primary" style="font-weight: 600; padding: 0.65rem 1.4rem;">
+                            Next Question <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="./js/questions.js"></script>
+    <script src="./js/interview.js"></script>
+</body>
+</html>
